@@ -1,7 +1,8 @@
-<p align="center"><img src="public/logo.png" width="88" alt="TaxInvoice logo" /></p>
 <h1 align="center">TaxInvoice</h1>
 <p align="center">Calculate GST, preview your invoice, and export it as a PDF.</p>
 <p align="center"><a href="https://invoicecacl.vercel.app/"><strong>Open calculator ↗</strong></a> &nbsp;·&nbsp; <a href="invoice.pdf">View sample PDF</a> &nbsp;·&nbsp; <a href="#run-locally">Run locally</a></p>
+
+[![TaxInvoice interface showing the invoice builder, GST and discount inputs, and invoice preview panel](docs/images/taxinvoice-preview.webp)](https://invoicecacl.vercel.app/)
 
 ## Invoice workflow
 
