@@ -1,144 +1,38 @@
-# Tax and Invoice Calculator
+<p align="center"><img src="public/logo.png" width="88" alt="TaxInvoice logo" /></p>
+<h1 align="center">TaxInvoice</h1>
+<p align="center">Calculate GST, preview your invoice, and export it as a PDF.</p>
+<p align="center"><a href="https://invoicecacl.vercel.app/"><strong>Open calculator ↗</strong></a> &nbsp;·&nbsp; <a href="invoice.pdf">View sample PDF</a> &nbsp;·&nbsp; <a href="#run-locally">Run locally</a></p>
 
-A modern GST invoice calculator built with React, TypeScript, and Vite.
+## Invoice workflow
 
-This tool helps you:
+| Step | What you do |
+| --- | --- |
+| **Add line items** | Enter item names, quantities, and unit prices. Add or remove rows as needed. |
+| **Set discount and GST** | Enter an optional percentage discount and a GST rate. The app applies the discount before calculating GST. |
+| **Review and export** | Check the subtotal, discount, taxable amount, GST, and final total. Export the validated invoice as a PDF. |
 
-- Add multiple invoice line items
-- Calculate subtotal, discount, taxable amount, GST, and final total in real time
-- Validate input values before showing final preview
-- Download a professional PDF invoice
-- Use mobile-friendly keyboards for text and numeric fields
+**Example** · A ₹1,000 subtotal with a 10% discount leaves ₹900 taxable. At 18% GST, the invoice total is **₹1,062.00**.
 
-## Website Preview
+## Run locally
 
-Project image:
-
-![Tax and Invoice Calculator](public/logo.png)
-
-Note: if you want to show the full homepage screenshot in README, add your screenshot file (for example, `docs/website-preview.png`) and update this image path.
-
-## Sample PDF
-
-Sample generated invoice PDF:
-
-- [View invoice.pdf](invoice.pdf)
-
-## Tech Stack
-
-### Frontend
-
-- React 19
-- TypeScript
-- Vite
-
-### PDF
-
-- @react-pdf/renderer
-
-### Styling
-
-- Custom CSS (responsive, mobile-friendly layout)
-
-## Key Features
-
-1. Multiple item support
-2. Real-time calculations
-3. Input validation for item name, quantity, price, GST, and discount
-4. Invoice preview panel
-5. One-click PDF download
-6. Mobile-friendly input behavior
-
-## Project Structure
-
-```text
-.
-├── public/
-│   └── logo.png
-├── src/
-│   ├── components/
-│   │   ├── InvoiceForm.tsx
-│   │   ├── InvoicePreview.tsx
-│   │   └── InvoicePDF.tsx
-│   ├── types/
-│   │   └── invoice.ts
-│   ├── utils/
-│   │   ├── calculate.ts
-│   │   ├── format.ts
-│   │   └── validate.ts
-│   ├── App.tsx
-│   ├── App.css
-│   └── main.tsx
-├── invoice.pdf
-├── package.json
-└── README.md
-```
-
-## How to Run Locally
-
-### 1. Prerequisites
-
-- Node.js 18 or newer
-- npm
-
-### 2. Install dependencies
+Use Node.js **22.12+** and npm.
 
 ```bash
-npm install
-```
-
-### 3. Start development server
-
-```bash
+git clone https://github.com/bobbydevarapu/Invoicecacl.git
+cd Invoicecacl
+npm ci
 npm run dev
 ```
 
-Now open:
+Open [localhost:5173](http://localhost:5173). Run `npm run build` to produce `dist/` and `npm run preview` to check that build locally.
 
-- http://localhost:5173
+<details>
+<summary><strong>Implementation</strong></summary>
 
-### 4. Build for production
+Built with **React 19**, **TypeScript**, **Vite**, and **React PDF**.
 
-```bash
-npm run build
-```
+- [Calculation](src/utils/calculate.ts) handles line totals, discount, and GST.
+- [Validation](src/utils/validate.ts) checks line items and percentage bounds.
+- [Preview](src/components/InvoicePreview.tsx) presents totals, and [PDF layout](src/components/InvoicePDF.tsx) renders the downloadable invoice.
 
-### 5. Preview production build
-
-```bash
-npm run preview
-```
-
-## Available Scripts
-
-- `npm run dev` - run local development server
-- `npm run build` - create production build
-- `npm run preview` - preview the production build locally
-
-## How to Use
-
-1. Enter item name
-2. Enter quantity and price
-3. Add more items if needed
-4. Set GST and discount percentages
-5. Check invoice summary
-6. Download invoice as PDF
-
-## Validation Rules
-
-- Item name is required
-- Quantity must be greater than 0
-- Price cannot be negative
-- GST must be between 0 and 28
-- Discount must be between 0 and 100
-
-## Future Improvements
-
-- Customer details and invoice metadata
-- Save invoice draft in local storage
-- Better chunk splitting for smaller production bundle size
-
-## License
-
-MIT
-
+</details>
